@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tarjeta {
+    position: relative;
+
+    width: 390px;
+    min-height: 844px;
+
+    padding: 58px 25px 35px;
+
+    text-align: center;
+    overflow: hidden;
+
+    border: 10px solid #171c26;
+    border-radius: 45px;
+
+    /*
+       Fondo inspirado en:
+       Mundo Virtual + Energías
+    */
+    background:
+        radial-gradient(
+            circle at 20% 15%,
+            rgba(0, 255, 230, 0.55),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(121, 67, 255, 0.52),
+            transparent 34%
+        ),
+
+        radial-gradient(
+            circle at 50% 95%,
+            rgba(0, 126, 255, 0.45),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            180deg,
+            #36bfff 0%,
+            #198dd8 45%,
+            #4e58c9 100%
+        );
+
+    box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* Trama digital tenue */
+
+.tarjeta::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.07) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.07) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    pointer-events: none;
+}
+
+/* Cámara frontal */
+
+.tarjeta::after {
+    content: "";
+
+    position: absolute;
+    top: 18px;
+    left: 50%;
+
+    width: 82px;
+    height: 10px;
+
+    transform: translateX(-50%);
+
+    background: #10141b;
+    border-radius: 20px;
+
+    box-shadow:
+        -48px 1px 0 -1px #10141b,
+        0 1px 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Mantiene el contenido delante del fondo */
+
+.foto,
+h1,
+.subtitulo,
+.mensaje,
+.enlaces {
+    position: relative;
+    z-index: 1;
+}
+
+.foto {
+    width: 190px;
+    height: 190px;
+
+    object-fit: cover;
+
+    border: 5px solid #ff354f;
+    border-radius: 50%;
+
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.25),
+        0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 58px;
+    color: #ffffff;
+
+    margin-bottom: 6px;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 3px 0 rgba(16, 43, 78, 0.65),
+        0 7px 18px rgba(0, 0, 0, 0.25);
+}
+
+.subtitulo {
+    font-size: 29px;
+    font-weight: bold;
+
+    color: #fff3a6;
+
+    margin-bottom: 17px;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.mensaje {
+    font-size: 19px;
+    color: #ffffff;
+
+    margin-bottom: 31px;
+
+    text-shadow: 0 2px 7px rgba(0, 0, 0, 0.28);
+}
+
+.enlaces {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.boton {
+    display: block;
+    width: 100%;
+
+    padding: 19px;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 17px rgba(0, 0, 0, 0.23),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+
+    transition:
+        transform 0.2s,
+        filter 0.2s;
+}
+
+.boton:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.boton:active {
+    transform: scale(0.98);
+}
+
+.youtube {
+    background: linear-gradient(135deg, #f00035, #b90026);
+}
+
+.spotify {
+    background: linear-gradient(135deg, #24d766, #149848);
+}
+
+.instagram {
+    background: linear-gradient(
+        135deg,
+        #6638c8,
+        #b52ca5,
+        #e84c65
+    );
+}
+
+/* Para que también entre bien en teléfonos pequeños */
+
+@media (max-width: 420px) {
+    body {
+        padding: 0;
+    }
+
+    .tarjeta {
+        width: 100%;
+        min-height: 100vh;
+
+        border: none;
+        border-radius: 0;
+
+        padding: 45px 22px 30px;
+    }
+
+    .tarjeta::after {
+        display: none;
+    }
+
+    .foto {
+        width: 175px;
+        height: 175px;
+    }
+
+    h1 {
+        font-size: 50px;
+    }
+}
